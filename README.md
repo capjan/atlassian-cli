@@ -120,20 +120,28 @@ access token settings. Configure only Confluence, only Jira, or both.
 **Confluence**
 
 ```bash
-export CONFLUENCE_URL=https://confluence.example.com/confluence
-export CONFLUENCE_PERSONAL_TOKEN='your-pat'
+{
+  export CONFLUENCE_URL=https://confluence.example.com/confluence
+  printf 'Enter your Confluence PAT: ' >&2
+  IFS= read -r -s CONFLUENCE_PERSONAL_TOKEN && export CONFLUENCE_PERSONAL_TOKEN
+  printf '\n' >&2
+}
 ```
 
 **Jira**
 
 ```bash
-export JIRA_URL=https://jira.example.com
-export JIRA_PERSONAL_TOKEN='your-pat'
+{
+  export JIRA_URL=https://jira.example.com
+  printf 'Enter your Jira PAT: ' >&2
+  IFS= read -r -s JIRA_PERSONAL_TOKEN && export JIRA_PERSONAL_TOKEN
+  printf '\n' >&2
+}
 ```
 
-Replace the placeholders with your instance URL and token. Include the context
+Replace the example URL with your instance URL. Run the lines in an interactive terminal and enter your token at the hidden prompt. Include the context
 path, such as `/confluence`, if your installation uses one. URLs must use HTTPS.
-These shell examples work in Bash and Zsh and apply to the current terminal.
+These Bash and Zsh examples set the variables for this terminal and its child processes. When finished, run `unset CONFLUENCE_PERSONAL_TOKEN JIRA_PERSONAL_TOKEN`.
 
 > Treat PATs as secrets. Supply real tokens through your usual secret management;
 > do not save them in source code, shared configuration or shell history.
